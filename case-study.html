@@ -164,7 +164,7 @@ html[data-theme=light] .instrument [stroke="#d7c6a5"]{stroke:#947440}
 html[data-portfolio-page="1"][data-theme=light]{--bg:#f5f6ef;--surface:#fffef9;--head:#f5f6efed;--muted:#496359;--line:#355d4338;--gold:#80643a}
 html[data-theme=light] .project-option{color:#286e55!important}html[data-theme=light] .project-option.currency{color:#80643a!important}
 </style><link rel="stylesheet" href="./portfolio-header.css">
-</head><body><svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="chapter-gold" color-interpolation-filters="sRGB">
+<link rel="stylesheet" href="assets/motion/direction.css"></head><body><svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="chapter-gold" color-interpolation-filters="sRGB">
   <feColorMatrix type="matrix" values=".29 .77 .12 0 .48   .25 .67 .10 0 .18   .13 .36 .055 0 .005   0 0 0 1 0"/>
 </filter><filter id="peak-silhouette" x="-10%" y="-10%" width="120%" height="120%"><feComponentTransfer><feFuncA type="gamma" amplitude="1" exponent="3.2" offset="0"/></feComponentTransfer></filter></defs></svg><header class="top cinematic-header"><a class="brand" href="#top" aria-label="NEXUS — к началу"><svg class="nexus-orbit-mark" viewBox="-8 -10 78 78" focusable="false" aria-hidden="true">
 <defs>
@@ -635,4 +635,4 @@ const button=document.querySelector(casePage?'#portfolio-language':page==='0'?'#
 const theme=document.querySelector('#portal-theme');if(theme)theme.addEventListener('click',()=>{const value=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=value;try{localStorage.setItem('mk-theme',value)}catch{}labels()});
 if(!demo)writeLanguage();apply();if(casePage&&typeof current==='number'&&current>=0)fitCardCopy(cards[current]);if(!demo)new MutationObserver(()=>{lang=document.documentElement.lang;writeLanguage();apply()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});if(!demo){const observer=new MutationObserver(records=>{observer.disconnect();for(const record of records){if(record.type==='characterData')translate(record.target);else for(const node of record.addedNodes)if(node.nodeType===1||node.nodeType===3)translate(node)}observer.observe(document.body,{subtree:true,childList:true,characterData:true})});observer.observe(document.body,{subtree:true,childList:true,characterData:true})}
 })();
-</script></body></html>
+</script><script src="assets/motion/direction.js"></script></body></html>
