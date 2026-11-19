@@ -34,27 +34,6 @@
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;hero.classList.toggle('motion-offscreen',!visible);if(visible)request()}).observe(hero);
   hero.addEventListener('pointermove',e=>{if(reduced.matches||!fine.matches)return;survey.style.setProperty('--survey-x',((e.clientX/innerWidth-.5)*22)+'px');survey.style.setProperty('--survey-y',((e.clientY/innerHeight-.5)*14)+'px')},{passive:true});
   hero.addEventListener('pointerleave',()=>{survey.style.removeProperty('--survey-x');survey.style.removeProperty('--survey-y')});
-  const galleryAnimations=new Map();
-  const galleryObserver=new IntersectionObserver(entries=>{
-    if(!entries.some(e=>e.isIntersecting))return;
-    document.querySelectorAll('.card:not(.open) .card-face').forEach((face,i)=>{
-      const a=play(face,[{opacity:0,transform:'perspective(900px) translateY(65px) rotateX(14deg)'},{opacity:1,transform:'none'}],{duration:900,delay:i*75,easing:ease,fill:'backwards'});
-      if(a)galleryAnimations.set(face.closest('.card'),a);
-    });galleryObserver.disconnect();
-  },{threshold:0,rootMargin:'0px 0px -20% 0px'});
-  galleryObserver.observe(document.querySelector('.film'));
-  document.querySelectorAll('.card').forEach(card=>{
-    const arrival=document.createElement('span');arrival.className='motion-arrival';arrival.setAttribute('aria-hidden','true');card.append(arrival);
-    let wasEntering=false,wasOpen=card.classList.contains('open');
-    card.addEventListener('pointermove',e=>{if(reduced.matches||!fine.matches||card.classList.contains('open'))return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.setProperty('--card-rx',(2-y*4)+'deg');card.style.setProperty('--card-ry',(x*5-2.5)+'deg');card.style.setProperty('--light-x',x*100+'%');card.style.setProperty('--light-y',y*100+'%')},{passive:true});
-    card.addEventListener('pointerleave',()=>{card.style.removeProperty('--card-rx');card.style.removeProperty('--card-ry')});
-    new MutationObserver(()=>{
-      const entering=card.classList.contains('route-entering'),open=card.classList.contains('open');
-      if(entering||open){galleryAnimations.get(card)?.cancel();galleryAnimations.delete(card)}
-      if(open&&!entering&&(wasEntering||!wasOpen))play(arrival,[{opacity:0},{opacity:.7,offset:.2},{opacity:0}],{duration:1100,easing:'ease-out'});
-      wasEntering=entering;wasOpen=open;
-    }).observe(card,{attributes:true,attributeFilter:['class']});
-  });
   reduced.addEventListener('change',()=>{if(reduced.matches){running.forEach(a=>a.cancel());letters.forEach(el=>el.style.removeProperty('transform'));cancelAnimationFrame(raf);raf=0}else request()});
   document.addEventListener('visibilitychange',()=>{hero.classList.toggle('motion-offscreen',document.hidden||!visible)});
 })();

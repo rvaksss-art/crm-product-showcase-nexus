@@ -18,11 +18,7 @@
 .heroFoot .scrollbtn span{position:relative}
 .heroFoot .scrollbtn span:after{content:"";position:absolute;inset:-6px;border:1px solid #e1c49355;border-radius:50%;animation:signal-breath 3.4s ease-out infinite;pointer-events:none}
 @keyframes signal-breath{0%,100%{transform:scale(.9);opacity:0}35%{opacity:.55}80%{transform:scale(1.28);opacity:0}}
-.card .card-face{transform:perspective(900px) rotateX(var(--card-rx,0deg)) rotateY(var(--card-ry,0deg));transition:transform .65s cubic-bezier(.16,1,.3,1)}
-.card.open .card-face{transform:none}
-.card:not(.open) .coverArt:after{background:linear-gradient(0deg,#051e1cf5,#12362c20 70%),radial-gradient(ellipse at var(--light-x,50%) var(--light-y,25%),#e6cf9220,transparent 65%)}
 .chapterlink .route-title{transition:color .25s,letter-spacing .4s}
 @media(hover:hover) and (pointer:fine){.chapterlink:hover .route-title{letter-spacing:.07em;color:#f1d4a0}.cta:hover{translate:0 -2px}}
-.motion-arrival{position:absolute;inset:0;z-index:9;border:1px solid #edd7a6;border-radius:inherit;pointer-events:none;opacity:0}
 @media(max-width:680px){.survey-plane{width:145vw}.survey{opacity:.4}.motion-letter{will-change:auto}}
 @media(prefers-reduced-motion:reduce){.survey-orbit,.heroFoot .scrollbtn span:after{animation:none}.survey-plane,.card .card-face,.chapterlink .route-title{transition:none}.motion-letter{transform:none!important;opacity:1!important;will-change:auto}.motion-arrival{display:none}}
